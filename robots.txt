@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://minuto90vip.vercel.app/sitemap.xml

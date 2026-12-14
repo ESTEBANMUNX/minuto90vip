@@ -7,8 +7,8 @@
 <meta name="description" content="Café y restaurante futbolero en Tunja. Partidos en pantalla, hamburguesas de liga, parrillada y cerveza fría. Reservas por WhatsApp al 314 536 4260.">
 <link rel="canonical" href="https://minuto90vip.vercel.app/">
 <meta name="theme-color" content="#122314">
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <meta property="og:site_name" content="Minuto 90 VIP">
@@ -25,16 +25,24 @@
 <meta name="twitter:title" content="Minuto 90 VIP · Se vive hasta el minuto 90">
 <meta name="twitter:description" content="Café y restaurante futbolero en Tunja. Partidos en pantalla, hamburguesas de liga, parrillada y cerveza fría. Reservas por WhatsApp al 314 536 4260.">
 <meta name="twitter:image" content="https://minuto90vip.vercel.app/og.jpg">
+<meta name="twitter:image:alt" content="Minuto 90 VIP: se vive hasta el minuto 90. Hamburguesa La Trionda 90 y reservas al 314 536 4260.">
 <meta name="claude:search" content="Sitio web de un café y restaurante con temática de fútbol que transmite partidos en vivo. Muestra la cartelera de partidos con afiches, el once ideal en 4-3-3 sobre una cancha, la carta completa con precios por categorías, la hamburguesa estrella La Trionda 90 y un formulario que arma la reserva por WhatsApp. Estilo oscuro verde bosque con verde neón, tipografía de estadio y reloj de partido que avanza al hacer scroll. Parecido a la web de un sports bar.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/matchday.webp" as="image" fetchpriority="high">
 <style>
+@font-face{font-family:'Big Shoulders Display';src:url(fonts/big-shoulders.woff2) format('woff2');font-weight:800 900;font-display:swap}
+@font-face{font-family:'Geist';src:url(fonts/geist.woff2) format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url(fonts/instrument-serif-italic.woff2) format('woff2');font-style:italic;font-weight:400;font-display:swap}
+/* respaldos con las mismas medidas: el texto no salta cuando llega la fuente */
+@font-face{font-family:'Display Fallback';src:local('Arial Bold'),local('Arial-BoldMT'),local('Roboto Bold'),local('Roboto-Bold'),local('Liberation Sans Bold');font-weight:700 900;size-adjust:70.4%}
+@font-face{font-family:'UI Fallback';src:local('Arial'),local('ArialMT'),local('Roboto'),local('Roboto-Regular'),local('Liberation Sans');font-weight:400 500;size-adjust:101.3%}
+@font-face{font-family:'UI Fallback';src:local('Arial Bold'),local('Arial-BoldMT'),local('Roboto Bold'),local('Roboto-Bold'),local('Liberation Sans Bold');font-weight:600 700;size-adjust:101.3%}
 :root{
   --forest:#122314;--moss:#273f2b;--sage:#7e8371;--fern:#b7bda5;--sprout:#68ef3f;--verdant:#26a200;
   --wash:#e7f9dd;--mist:#d9deca;--onyx:#30322a;--white:#fff;--bone:#f2f5eb;
-  --display:'Big Shoulders Display','Arial Narrow',sans-serif;
-  --ui:'Geist',ui-sans-serif,system-ui,sans-serif;
+  --display:'Big Shoulders Display','Display Fallback',sans-serif;
+  --ui:'Geist','UI Fallback',ui-sans-serif,system-ui,sans-serif;
   --serif:'Instrument Serif',Georgia,serif;
   --ease:cubic-bezier(.16,1,.3,1);
   color-scheme:dark;
@@ -45,6 +53,7 @@ body{margin:0;background:var(--forest);color:var(--white);font:400 16px/1.5 var(
 ::selection{background:var(--sprout);color:var(--forest)}
 img{display:block;max-width:100%}
 a{color:inherit}
+a,button,input,select,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 :focus-visible{outline:2px solid var(--sprout);outline-offset:3px;border-radius:8px}
 .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 h1,h2{font-family:var(--display);font-weight:900;text-transform:uppercase;letter-spacing:-.01em;margin:0;text-wrap:balance}
@@ -75,10 +84,12 @@ h2{font-size:clamp(48px,6.4vw,88px);line-height:.9}
 .links a{color:var(--fern);text-decoration:none;font-weight:500;font-size:14px;padding:8px 12px;border-radius:8px;transition:color .15s}
 .links a:hover{color:var(--white)}
 .clock{margin-left:auto;display:flex;align-items:center;gap:8px;font:800 20px/1 var(--display);letter-spacing:.02em;color:var(--white);padding:0 8px;font-variant-numeric:tabular-nums}
-.clock i{width:8px;height:8px;border-radius:50%;background:var(--sprout);box-shadow:0 0 0 0 rgba(104,239,63,.6);animation:pulse 2s infinite}
+.clock i{position:relative;width:8px;height:8px;border-radius:50%;background:var(--sprout)}
+.clock i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--sprout);animation:pulse 2s var(--ease) infinite}
+#min{display:inline-block;min-width:3ch;text-align:right}
 .clock small{font:500 12px/1 var(--ui);color:var(--sage);letter-spacing:0}
 .nav .btn{min-height:40px;padding:0 18px;font-size:14px}
-@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(104,239,63,0)}100%{box-shadow:0 0 0 0 rgba(104,239,63,0)}}
+@keyframes pulse{from{opacity:.6;transform:scale(1)}70%,to{opacity:0;transform:scale(3)}}
 @media(max-width:900px){.links{display:none}}
 @media(max-width:520px){.brand span{display:none}.clock small{display:none}.nav .btn{padding:0 14px}}
 
@@ -94,14 +105,11 @@ h2{font-size:clamp(48px,6.4vw,88px);line-height:.9}
 .pill svg{width:12px;height:12px;color:var(--sage)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
 .stack{position:relative;height:clamp(420px,46vw,600px)}
-.stack figure{position:absolute;margin:0;width:58%;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35),0 4px 12px rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.08);transition:transform .6s var(--ease),filter .4s}
+.stack figure{position:absolute;margin:0;width:58%;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35),0 4px 12px rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.08);transition:transform .4s var(--ease),filter .3s}
 .stack figure img{width:100%;aspect-ratio:383/511;object-fit:cover}
 .stack .c1{left:0;top:10%;transform:rotate(-8deg);filter:saturate(.75) brightness(.8)}
 .stack .c2{right:0;top:4%;transform:rotate(7deg);filter:saturate(.75) brightness(.8)}
 .stack .c3{left:21%;top:16%;transform:rotate(-1deg);z-index:2}
-.stack:hover .c1{transform:rotate(-12deg) translateX(-24px)}
-.stack:hover .c2{transform:rotate(11deg) translateX(24px)}
-.stack:hover .c3{transform:rotate(0) translateY(-8px)}
 .sticker{position:absolute;z-index:3;right:2%;bottom:2%;width:128px;height:128px;border-radius:50%;background:var(--sprout);color:var(--forest);display:grid;place-items:center;text-align:center;font:900 22px/.95 var(--display);text-transform:uppercase;transform:rotate(10deg)}
 .sticker svg{position:absolute;inset:0;animation:spin 20s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -128,8 +136,7 @@ h2{font-size:clamp(48px,6.4vw,88px);line-height:.9}
 .rail{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:thin;scrollbar-color:var(--moss) transparent}
 .match{flex:0 0 min(340px,82vw);scroll-snap-align:start;background:#0c190e;border:1px solid var(--onyx);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
 .match .ph{position:relative;aspect-ratio:383/420;overflow:hidden}
-.match .ph img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s var(--ease)}
-.match:hover .ph img{transform:scale(1.04)}
+.match .ph img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .4s var(--ease)}
 .board{padding:20px 24px 24px;display:grid;gap:12px}
 .comp{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--fern)}
 .comp b{background:var(--wash);color:var(--moss);font-weight:500;padding:4px 12px;border-radius:20px}
@@ -154,7 +161,6 @@ h2{font-size:clamp(48px,6.4vw,88px);line-height:.9}
 .pl{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:4px;cursor:pointer;color:#fff;font:600 13px/1.15 var(--ui);text-align:center;width:min(120px,24%)}
 .pl i{width:clamp(36px,6vw,52px);aspect-ratio:1;border-radius:50%;background:var(--white);color:var(--forest);display:grid;place-items:center;font:900 clamp(16px,2.4vw,22px)/1 var(--display);font-style:normal;box-shadow:0 4px 12px rgba(0,0,0,.25);transition:transform .25s var(--ease),background-color .2s}
 .pl span{text-shadow:0 1px 3px rgba(0,0,0,.5)}
-.pl:hover i{transform:scale(1.08)}
 .pl[aria-pressed=true] i{background:var(--sprout);transform:scale(1.12)}
 .dt{position:absolute;left:16px;bottom:16px;font-size:12px;color:rgba(255,255,255,.75)}
 @media(max-width:600px){.dt{display:none}.grp{padding:24px}.pl span{font-size:12px}}
@@ -191,7 +197,6 @@ h2{font-size:clamp(48px,6.4vw,88px);line-height:.9}
 .visit .lede{color:#4b4f43}
 .socials{display:grid;gap:12px;margin-top:40px}
 .soc{display:flex;align-items:center;gap:16px;padding:16px 20px;border:1px solid var(--mist);background:var(--white);border-radius:16px;text-decoration:none;transition:border-color .2s,transform .2s var(--ease)}
-.soc:hover{border-color:var(--verdant);transform:translateX(4px)}
 .soc svg{width:24px;height:24px;flex:none;color:var(--onyx)}
 .soc b{display:block;font-weight:600}
 .soc small{color:#6b705f;font-size:14px}
@@ -261,22 +266,36 @@ footer{padding:96px 0 40px}
 .fbot a{text-decoration:none;color:var(--fern)}
 .fbot a:hover{color:var(--sprout)}
 
+/* hovers con movimiento: solo con mouse, para que no se queden pegados al tocar */
+@media(hover:hover) and (pointer:fine){
+.stack:hover .c1{transform:rotate(-12deg) translateX(-24px)}
+.stack:hover .c2{transform:rotate(11deg) translateX(24px)}
+.stack:hover .c3{transform:rotate(0) translateY(-8px)}
+.match:hover .ph img{transform:scale(1.04)}
+.pl:hover i{transform:scale(1.08)}
+.soc:hover{border-color:var(--verdant);transform:translateX(4px)}
+}
+.tab:active,.chip:active,.railnav button:active,.pl:active i{transform:scale(.96)}
+.tab,.chip,.railnav button{transition-property:transform,border-color,background-color,color;transition-duration:.15s,.2s,.2s,.2s}
+#copy{min-width:11em;justify-content:center}
 /* entrance */
-.rise{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.rise.in{opacity:1;transform:none}
-.hero .rise:nth-child(2){transition-delay:.08s}.hero .rise:nth-child(3){transition-delay:.16s}.hero .rise:nth-child(4){transition-delay:.24s}.hero .rise:nth-child(5){transition-delay:.32s}
+.rise{animation:enter .6s var(--ease) both}
+.hero .lede{animation-delay:.06s}.hero .cta{animation-delay:.12s}.hero .trust{animation-delay:.18s}.hero .stack{animation-delay:.1s}
+@keyframes enter{from{opacity:0;transform:translateY(16px)}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
-  .rise{opacity:1;transform:none}
 }
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Minuto 90 VIP","description":"Café y restaurante futbolero en Tunja con partidos en pantalla.","url":"https://minuto90vip.vercel.app/","image":"https://minuto90vip.vercel.app/og.jpg","logo":"https://minuto90vip.vercel.app/img/logo-520.webp","telephone":"+57 314 536 4260","email":"minuto90vip@gmail.com","servesCuisine":["Hamburguesas","Comida colombiana","Parrilla","Café"],"priceRange":"$$","acceptsReservations":"https://wa.me/573145364260","hasMenu":"https://minuto90vip.vercel.app/#carta","address":{"@type":"PostalAddress","streetAddress":"Avenida Colón #10-21","addressLocality":"Tunja","addressRegion":"Boyacá","addressCountry":"CO"},"sameAs":["https://www.instagram.com/minuto90.vip/","https://www.tiktok.com/@minuto.90.vip","https://www.threads.net/@minuto90.vip"]}
+</script>
 </head>
 <body>
 
 <header class="nav">
   <div class="bar">
-    <a class="brand" href="#inicio" aria-label="Minuto 90 VIP, inicio"><img src="img/logo.png" alt=""><span>Minuto 90</span></a>
+    <a class="brand" href="#inicio" aria-label="Minuto 90 VIP, inicio"><img src="img/logo-96.webp" width="40" height="40" alt=""><span>Minuto 90</span></a>
     <span class="tag">VIP</span>
     <nav class="links" aria-label="Secciones">
       <a href="#cartelera">Partidos</a>
@@ -302,7 +321,7 @@ footer{padding:96px 0 40px}
     <div>
       <a class="pill rise" href="#cartelera"><span class="pt">Pantallas para cada partido ·</span> <b>mira la cartelera</b>
         <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2l4 4-4 4"/></svg></a>
-      <h1 class="rise">Se vive hasta el minuto <span class="g">90</span></h1>
+      <h1>Se vive hasta el minuto <span class="g">90</span></h1>
       <p class="lede rise">Café &amp; restaurante en Tunja donde el partido se ve en grande y se come mejor. Liga BetPlay, Champions y la Selección, con hamburguesas de liga, parrillada y cerveza fría en la mesa.</p>
       <div class="cta rise">
         <a class="btn p" href="https://wa.me/573145364260">Reservar por WhatsApp
@@ -317,9 +336,9 @@ footer{padding:96px 0 40px}
       </div>
     </div>
     <div class="stack rise" aria-label="Afiches de partidos transmitidos en Minuto 90">
-      <figure class="c1"><img src="img/final.webp" alt="Afiche: Primera Final, Bucaramanga vs Santa Fe, 6:30 p. m."></figure>
-      <figure class="c2"><img src="img/partidazo.webp" alt="Afiche: Partidazo Barcelona vs Manchester City, 3:00 p. m."></figure>
-      <figure class="c3"><img src="img/matchday.webp" alt="Afiche: Match Day, Atlético Nacional vs Once Caldas, 7:30 p. m."></figure>
+      <figure class="c1"><img src="img/final.webp" width="383" height="511" decoding="async" alt="Afiche: Primera Final, Bucaramanga vs Santa Fe, 6:30 p. m."></figure>
+      <figure class="c2"><img src="img/partidazo.webp" width="381" height="511" decoding="async" alt="Afiche: Partidazo Barcelona vs Manchester City, 3:00 p. m."></figure>
+      <figure class="c3"><img src="img/matchday.webp" width="386" height="511" fetchpriority="high" alt="Afiche: Match Day, Atlético Nacional vs Once Caldas, 7:30 p. m."></figure>
       <div class="sticker" aria-hidden="true">
         <svg viewBox="0 0 128 128"><defs><path id="cp" d="M64 64m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs><text font-family="Geist,sans-serif" font-size="11" font-weight="600" letter-spacing="2.4" fill="#122314"><textPath href="#cp">PASIÓN &amp; SABOR · PASIÓN &amp; SABOR · </textPath></text></svg>
         <span>Gol<br>y gol</span>
@@ -356,7 +375,7 @@ footer{padding:96px 0 40px}
       <div class="price"><b>$ 20.000</b><span>En combo con papa y gaseosa, <strong>+$ 5.000</strong></span></div>
       <div class="cta"><a class="btn p" href="https://wa.me/573145364260?text=Hola%20Minuto%2090%2C%20quiero%20pedir%20una%20La%20Trionda%2090">Pedirla por WhatsApp</a><a class="btn gh" href="#carta">Ver las 11 hamburguesas</a></div>
     </div>
-    <figure class="tri-img rise"><img src="img/trionda.webp" alt="Hamburguesa La Trionda 90 con tocineta, queso cheddar y rúgula, frente a una tribuna de hinchas de Colombia" loading="lazy"></figure>
+    <figure class="tri-img"><img src="img/trionda.webp" width="760" height="760" decoding="async" alt="Hamburguesa La Trionda 90 con tocineta, queso cheddar y rúgula, frente a una tribuna de hinchas de Colombia" loading="lazy"></figure>
   </div>
 </section>
 
@@ -374,7 +393,7 @@ footer{padding:96px 0 40px}
         </svg>
         <span class="dt">DT: la cocina de Minuto 90</span>
       </div>
-      <div class="card" id="card" aria-live="polite"></div>
+      <div class="card" id="card"></div>
     </div>
     <div class="carta" id="carta">
       <div class="head" style="margin:0 0 32px"><h2>La carta<br><span style="color:var(--verdant)">completa</span></h2>
@@ -388,17 +407,17 @@ footer{padding:96px 0 40px}
 <section class="sec" id="lugar">
   <div class="wrap place">
     <div>
-      <img class="logo-big rise" src="img/logo.png" alt="Escudo de Minuto 90 VIP, café y restaurante: Pasión &amp; Sabor">
-      <p class="quote rise">Aquí no se ve el partido.<br>Se <b>juega</b> desde la mesa.</p>
+      <img class="logo-big" src="img/logo-520.webp" width="260" height="260" loading="lazy" decoding="async" alt="Escudo de Minuto 90 VIP, café y restaurante: Pasión &amp; Sabor">
+      <p class="quote">Aquí no se ve el partido.<br>Se <b>juega</b> desde la mesa.</p>
     </div>
     <ul class="rows">
-      <li class="rise"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="8" width="32" height="20" rx="2"/><path d="M14 34h12M20 28v6"/><path d="M17 14l7 4-7 4z" fill="currentColor"/></svg>
+      <li><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="8" width="32" height="20" rx="2"/><path d="M14 34h12M20 28v6"/><path d="M17 14l7 4-7 4z" fill="currentColor"/></svg>
         <div><h4>Cada partido, en pantalla</h4><p>Liga colombiana, Europa y la Selección. Llegas, pides y no te pierdes ni una jugada.</p></div></li>
-      <li class="rise"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 18a13 9 0 0 1 26 0z"/><path d="M6 23h28M7 28h26a0 0 0 0 1 0 0 3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z"/><circle cx="15" cy="13" r=".8" fill="currentColor"/><circle cx="22" cy="12" r=".8" fill="currentColor"/></svg>
+      <li><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 18a13 9 0 0 1 26 0z"/><path d="M6 23h28M7 28h26a0 0 0 0 1 0 0 3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z"/><circle cx="15" cy="13" r=".8" fill="currentColor"/><circle cx="22" cy="12" r=".8" fill="currentColor"/></svg>
         <div><h4>Comida que se celebra como un gol</h4><p>Hamburguesas, picadas para compartir y café de la casa, servidos sin hacerte esperar al entretiempo.</p></div></li>
-      <li class="rise"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="20" cy="20" r="14"/><path d="M20 13l6 4.5-2.3 7h-7.4l-2.3-7z"/><path d="M20 6v7M26 17.5l7-2M23.7 24.5l4 6M16.3 24.5l-4 6M14 17.5l-7-2"/></svg>
+      <li><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="20" cy="20" r="14"/><path d="M20 13l6 4.5-2.3 7h-7.4l-2.3-7z"/><path d="M20 6v7M26 17.5l7-2M23.7 24.5l4 6M16.3 24.5l-4 6M14 17.5l-7-2"/></svg>
         <div><h4>Ambiente de estadio</h4><p>Camisetas, gritos de gol y la hinchada en cada mesa. Vienes por el partido y te quedas por la gente.</p></div></li>
-      <li class="rise"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 6h24v12a12 12 0 0 1-24 0z"/><path d="M8 10H4v4a6 6 0 0 0 5 6M32 10h4v4a6 6 0 0 1-5 6M15 34h10M20 30v4"/></svg>
+      <li><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 6h24v12a12 12 0 0 1-24 0z"/><path d="M8 10H4v4a6 6 0 0 0 5 6M32 10h4v4a6 6 0 0 1-5 6M15 34h10M20 30v4"/></svg>
         <div><h4>Noches de Selección</h4><p>Cuando juega Colombia, la casa se pinta de amarillo. Reserva con tiempo.</p></div></li>
     </ul>
   </div>
@@ -451,150 +470,6 @@ footer{padding:96px 0 40px}
   </div>
 </footer>
 
-<script>
-{
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-/* cartelera */
-const matches=[
-  {img:'matchday',a:'Nacional',b:'Once Caldas',t:'7:30',c:'Liga BetPlay',x:'Match Day'},
-  {img:'final',a:'Bucaramanga',b:'Santa Fe',t:'6:30',c:'Liga BetPlay',x:'Primera final'},
-  {img:'millos',a:'Millonarios',b:'América',t:'8:30',c:'Liga BetPlay',x:'Clásico'},
-  {img:'partidazo',a:'Barcelona',b:'Man City',t:'3:00',c:'Internacional',x:'Partidazo'}
-];
-const rail=document.getElementById('rail');
-rail.innerHTML=matches.map(m=>`<article class="match">
-  <div class="ph"><img src="img/${m.img}.webp" alt="Afiche de ${esc(m.a)} vs ${esc(m.b)}" loading="lazy"></div>
-  <div class="board"><div class="comp"><span>${esc(m.x)}</span><b>${esc(m.c)}</b></div>
-  <div class="teams"><span>${esc(m.a)}</span><em>vs</em><span>${esc(m.b)}</span></div>
-  <div class="time">${m.t}<small>p. m.</small></div></div></article>`).join('');
-const step=d=>{const c=rail.querySelector('.match');rail.scrollBy({left:d*((c?c.offsetWidth:320)+24),behavior:'smooth'})};
-document.getElementById('prev').onclick=()=>step(-1);
-document.getElementById('next').onclick=()=>step(1);
-rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
-
-/* alineación: x,y en % de la cancha (arriba ataca) */
-const squad=[
-  {n:9,name:'La Trionda 90',pr:20000,pos:'Delantero centro',x:50,y:16,d:'La hamburguesa más mundialista: cheddar fundido, queso frito crocante, tocineta ahumada, cebolla caramelizada, maduro en reducción de maracuyá, rúgula y salsa de la casa.'},
-  {n:11,name:'Champions',pr:25000,pos:'Extremo izquierdo',x:20,y:22,d:'Hamburguesa con carne de res, longaniza, maíz tierno y guacamole. Juega las noches grandes.'},
-  {n:7,name:'Premier League',pr:22000,pos:'Extremo derecho',x:80,y:22,d:'Hamburguesa de doble carne de res. Intensa de principio a fin, como la liga inglesa.'},
-  {n:8,name:'Salchipapa personal',pr:18000,pos:'Volante mixto',x:24,y:44,d:'Salchicha, papa a la francesa y queso fundido. La que nunca falta en la mesa futbolera.'},
-  {n:10,name:'Parrillada 90\' VIP',pr:35000,pos:'Enganche',x:50,y:36,d:'La 10 de la casa: pechuga, carne de res, longaniza, chorizo y papa criolla. Reparte juego para toda la mesa.'},
-  {n:6,name:'Mazorcada',pr:26000,pos:'Volante de marca',x:76,y:44,d:'Papa a la francesa, maíz tierno, pollo y carne desmechados, papa fosforito y queso. Sostiene hasta el pitazo final.'},
-  {n:3,name:'Chicharroncitos',pr:9000,pos:'Lateral izquierdo',x:14,y:64,d:'Entrada con guacamole y papa criolla. Abre el partido por la banda.'},
-  {n:4,name:'Churrasco',pr:35000,pos:'Central',x:38,y:68,d:'Corte a la parrilla con papa a la francesa, patacón y ensalada. Imponente en el juego aéreo.'},
-  {n:2,name:'Costillas BBQ',pr:30000,pos:'Central',x:62,y:68,d:'Costillas en salsa BBQ con papa a la francesa, patacón y ensalada.'},
-  {n:5,name:'Limonada de coco',pr:8500,pos:'Lateral derecho',x:86,y:64,d:'Refresca la defensa cuando el partido se calienta.'},
-  {n:1,name:'Tinto campesino',pr:2500,pos:'Portero',x:50,y:86,d:'Tinto con clavos y canela. El último hombre: te mantiene despierto hasta los penales.'}
-];
-const cop=v=>'$ '+String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
-const field=document.getElementById('field'),card=document.getElementById('card');
-field.insertAdjacentHTML('beforeend',squad.map((p,i)=>`<button type="button" class="pl" data-i="${i}" style="left:${p.x}%;top:${p.y}%" aria-pressed="false"><i>${p.n}</i><span>${esc(p.name)}</span></button>`).join(''));
-const pick=i=>{
-  const p=squad[i];
-  field.querySelectorAll('.pl').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
-  card.innerHTML=`<div class="swap"><span class="pos">${esc(p.pos)}</span>
-    <h3><b>${p.n}</b>${esc(p.name)}</h3><p class="price-s">${cop(p.pr)}</p><p>${esc(p.d)}</p>
-    <div class="line">${squad.map((q,j)=>`<button type="button" class="chip" data-j="${j}" aria-pressed="${j==i}">${esc(q.name)}</button>`).join('')}</div>
-    <p class="fine">Mira todo lo demás en <a href="#carta">la carta completa</a>.</p></div>`;
-};
-field.addEventListener('click',e=>{const b=e.target.closest('.pl');if(b)pick(+b.dataset.i)});
-card.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){pick(+b.dataset.j);field.querySelector(`.pl[data-i="${b.dataset.j}"]`).focus({preventScroll:true})}});
-pick(0);
-
-
-/* carta completa: "Nombre|precio|descripción" */
-const PF='Con papa a la francesa, patacón y ensalada.';
-const carta=[
- {t:'Hamburguesas',g:[
-  {h:'Hamburguesas de liga',n:'Base: pan artesanal, queso, jamón, cebolla caramelizada, lechuga, tomate y salsas de la casa. En combo con papa y gaseosa, +$ 5.000.',i:[
-   '*La Trionda 90|20000|Queso cheddar fundido, queso frito crocante, tocineta ahumada, cebolla caramelizada, maduro en reducción de maracuyá, rúgula, salsa de la casa',
-   'Liga BetPlay|16000|Carne de res','La Liga|17000|Pollo crispy','Bundesliga|20000|Carne de res, pollo crispy','Ligue 1|20000|Carne de res, pollo a la plancha',
-   'Premier League|22000|Doble carne de res','Europa League|23000|Carne de res, tocineta, piña','MX|23000|Carne de res, tocineta, pimentón, jalapeños',
-   'MLS|20000|Pollo, champiñones','Serie A|25000|Patacón, carne de res, chorizo, tocineta, guacamole','Champions|25000|Carne de res, longaniza, maíz tierno, guacamole']}]},
- {t:'Platos fuertes',g:[
-  {h:'Entradas',i:['Chicharroncitos|9000|Guacamole, papa criolla','Canasticas de patacón|9000|Carne desmechada, guacamole']},
-  {h:'Carnes',n:'Todos los platos van acompañados de papa a la francesa, patacón y ensalada.',i:['Sobrebarriga|32000|Arroz, papa a la francesa, patacón, ensalada','Churrasco|35000|','Punta de anca|35000|','Lomo de cerdo|32000|','Chuleta valluna|31000|']},
-  {h:'Pechugas',n:'Acompañadas de papa a la francesa, patacón y ensalada.',i:['A la plancha|32000|','Gratinada|34000|','En salsa de champiñones|36000|','Hawaiana|35000|','Milanesa de pollo|33000|','Alitas|25000|Papa a la francesa','Costillas BBQ|30000|Papa a la francesa, patacón, ensalada']},
-  {h:'Truchas',n:'Acompañadas de papa a la francesa, patacón y ensalada.',i:['A la plancha|30000|','Gratinada|32000|','En salsa de champiñones|34000|','Hawaiana|34000|']}]},
- {t:'Sándwiches y especiales',g:[
-  {h:'Sándwiches',i:['Pollo|18000|Pan, pollo, jamón de cerdo, jamón de pollo, queso, salsas, vegetales','Birria|20000|Pan, sobrebarriga, jamón de cerdo, jamón de pollo, queso, guacamole, salsas, vegetales','Mixto|24000|Pan, pollo desmechado, carne desmechada, jamón de cerdo, jamón de pollo, queso, salsas, vegetales']},
-  {h:'Especiales',i:['*Parrillada 90\' VIP|35000|Pechuga, carne de res, longaniza, chorizo, papa criolla','Mazorcada|26000|Papa a la francesa, maíz tierno, pollo desmechado, carne desmechada, papa fosforito, queso','Patacón relleno|25000|Carne desmechada, maíz tierno, hogao, queso fundido','Salchipapa personal|18000|Salchicha, papa a la francesa, queso fundido']}]},
- {t:'Hot dogs y papas',g:[
-  {h:'Hot dogs',n:'En combo con papa y gaseosa, +$ 5.000.',i:['Pichichi|11000|Cebolla, salchicha americana, queso, salsas','The Killer|14000|Salchicha americana, cebolla, carne desmechada, salsa, queso']},
-  {h:'MVP · cajitas de papas',i:['MVP Pollo|15000|Papa, pollo, queso, salsas, guacamole','MVP Desmechada|14000|Papa francesa, carne desmechada, queso, salsas, guacamole']},
-  {h:'Pasabocas',i:['Pastel de pollo|4000|','Empanada|3500|']}]},
- {t:'Cafetería y postres',g:[
-  {h:'Bebidas calientes',i:['Tinto americano|2200|','Tinto campesino|2500|Clavos y canela','Expreso|3000|','Macchiato|4300|','Perico|3500|','Latte|4300|','Capuchino clásico|5500|','Capuchino de sabores|6000|Vainilla o arequipe','Capuchino con licor|7500|','Mocaccino|6000|','Chocolate|4000|','Milo|5000|','Milo con masmelos|6000|','Té en agua|2500|','Té en leche|4300|','Aromática de hierbas|2000|','Aromática de frutas|3200|Papayuela, fresa, mora']},
-  {h:'Postres',i:['Brownie con helado|8500|','Cheesecake|8000|','Copa de helado|6000|']}]},
- {t:'Bebidas frías',g:[
-  {h:'Jugos y limonadas',i:['Jugo natural en agua|6000|','Jugo natural en leche|7000|','Limonada natural|5500|','Limonada de hierbabuena|5500|','Limonada cerezada|7000|','Limonada de coco|8500|','Milo frío|5000|','Ginger|7500|','Granizado de café|6500|','Granizado frutal|10000|','Malteada|13000|','Soda saborizada|13000|']},
-  {h:'Gaseosas',i:['Gaseosa 400 ml|4000|','Pony Malta|3000|','Cola y Pola|3000|','Agua en botella|3000|']}]},
- {t:'Cervezas',g:[
-  {h:'Nacionales',i:['Águila|4500|','Águila Light|4400|','Poker|4200|','Club Colombia|5000|','Andina|4000|','Costeña Bacana|4000|','3 Cordilleras|10000|','Reds|1500|']},
-  {h:'Importadas y otras',i:['Corona|9000|','Coronita|5000|','Heineken|4500|','Stella|7000|','Sol|4000|','Budweiser 250 ml|5000|','Smirnoff 275 ml|12000|','Four Loko|20000|']}]},
- {t:'Licores',g:[
-  {h:'Aguardiente',i:['Aguardiente Líder, botella|100000|','Aguardiente Líder, media|55000|','Onix, botella|110000|','Onix, media|60000|']},
-  {h:'Ron',i:['Ron Boyacá, botella|100000|','Ron Boyacá, media|55000|','Ron Viejo de Caldas, botella|110000|','Ron Viejo de Caldas, media|60000|','Bacardi|110000|']},
-  {h:'Whisky',i:["Buchanan's Master|290000|","Buchanan's Deluxe|250000|","Jack Daniel's Honey|240000|","Chivas 12 años|220000|","Jack Daniel's|220000|","Jack Daniel's Fire|220000|",'Old Parr|210000|','Johnnie Walker|125000|','Something Special|110000|','Black and White|90000|']},
-  {h:'Vodka y tequila',i:['Smirnoff (vodka)|100000|','Don Julio Añejo|120000|','José Cuervo|153000|','3 Caballos|170000|']}]}
-];
-const tabs=document.getElementById('tabs'),panel=document.getElementById('panel');
-tabs.innerHTML=carta.map((c,i)=>`<button type="button" class="tab" role="tab" id="tab-${i}" aria-controls="panel" aria-selected="false" tabindex="-1">${esc(c.t)}</button>`).join('');
-const showTab=(i,focus)=>{
-  tabs.querySelectorAll('.tab').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
-  const b=tabs.children[i];panel.setAttribute('aria-labelledby',b.id);
-  if(focus){b.focus();b.scrollIntoView({block:'nearest',inline:'nearest'})}
-  panel.innerHTML=carta[i].g.map(g=>`<div class="grp swap"><h3>${esc(g.h)}</h3>${g.n?`<p class="gn">${esc(g.n)}</p>`:''}<ul>${g.i.map(r=>{
-    const star=r[0]==='*';const [n,pr,d]=(star?r.slice(1):r).split('|');
-    return `<li${star?' class="star"':''}><div class="r"><b>${esc(n)}</b><i></i><span>${cop(pr)}</span></div>${d?`<p class="d">${esc(d)}</p>`:''}</li>`}).join('')}</ul></div>`).join('');
-};
-tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)showTab([...tabs.children].indexOf(b))});
-tabs.addEventListener('keydown',e=>{const cur=[...tabs.children].findIndex(b=>b.getAttribute('aria-selected')==='true');
-  if(e.key==='ArrowRight'){e.preventDefault();showTab((cur+1)%carta.length,true)}
-  if(e.key==='ArrowLeft'){e.preventDefault();showTab((cur-1+carta.length)%carta.length,true)}});
-showTab(0);
-
-/* reloj de partido según scroll */
-const minEl=document.getElementById('min'),half=document.getElementById('half');
-let ticking=false;
-const clock=()=>{
-  ticking=false;
-  const h=document.documentElement.scrollHeight-innerHeight;
-  const f=h>0?Math.min(1,Math.max(0,scrollY/h)):0;
-  const m=Math.round(f*90);
-  minEl.textContent=f>=.995?"90+'":m+"'";
-  half.textContent=m<45?'1T':m===45?'ET':'2T';
-};
-addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(clock)}},{passive:true});
-clock();
-
-/* entradas */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.rise').forEach(el=>io.observe(el));
-
-/* reserva */
-const form=document.getElementById('res'),out=document.getElementById('out'),msg=document.getElementById('msg'),err=document.getElementById('err');
-const d=document.getElementById('d');
-const now=new Date();d.min=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-form.addEventListener('submit',e=>{
-  e.preventDefault();
-  const n=form.n.value.trim();
-  if(!n){err.textContent='Escribe tu nombre para preparar el mensaje.';form.n.focus();return}
-  err.textContent='';
-  let fecha='';
-  if(d.value){const [y,mo,da]=d.value.split('-').map(Number);fecha=new Date(y,mo-1,da).toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'})}
-  const partido=form.m.value.trim();
-  msg.textContent=`¡Hola, Minuto 90! Soy ${n} y quiero reservar una mesa para ${form.p.value} personas`+(fecha?` el ${fecha}`:'')+(partido?` para ver ${partido}`:'')+'. ¿Tienen disponibilidad?';
-  document.getElementById('wa').href='https://wa.me/573145364260?text='+encodeURIComponent(msg.textContent);
-  out.classList.add('on');
-});
-document.getElementById('copy').addEventListener('click',async e=>{
-  const b=e.currentTarget;
-  try{await navigator.clipboard.writeText(msg.textContent);b.textContent='¡Copiado!'}catch{b.textContent='Selecciona y copia el texto'}
-  setTimeout(()=>b.textContent='Copiar mensaje',2200);
-});
-}
-</script>
+<script src="app.js"></script>
 </body>
 </html>
